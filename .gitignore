@@ -1,0 +1,29 @@
+# Developer settings and local credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+.npmrc
+.DS_Store
+.idea/
+*.log
+
+# Dependencies, build output, and test reports
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.cache/
+playwright-report/
+test-results/
+
+# Local data and exports
+/data/
+/uploads/
+/backups/
+/evidence/
+*.dump
+*.sqlite*
