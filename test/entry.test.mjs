@@ -26,3 +26,9 @@ test("never treat a lookalike or another mobile route as an admin bookmark", () 
     "#/members?" + "s".repeat(2048), "#//example.org", "#/%6dembers", "#/self-fill/edit"
   ]) assert.equal(classifyEntry(hash), "unmatched");
 });
+
+test("line separators and embedded control characters in filters are rejected", () => {
+  for (const value of [0, 9, 10, 13, 31, 127, 8232, 8233]) {
+    assert.equal(classifyEntry("#/statistics?q=" + String.fromCharCode(value)), "unmatched");
+  }
+});

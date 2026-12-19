@@ -45,3 +45,8 @@ test("invalid dates, schema mismatches and holes are rejected", () => {
     "2026-01-01T00:00:00", "2026-01-01T00:00:00.000+08:00", "invalid"
   ]) rejected([{ ...row(1), createdAt: value }]);
 });
+
+test("a prototype cannot supply missing response fields", () => {
+  rejected([Object.create(row(1))]);
+  rejected([Object.assign(Object.create({ memberId }), { createdAt, action: "update", revision: 1 })]);
+});
